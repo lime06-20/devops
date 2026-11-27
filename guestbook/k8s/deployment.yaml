@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: ghcr.io/lime06-20/guestbook:latest
+          image: ghcr.io/lime06-20/guestbook:5b94bff
           ports:
             - containerPort: 5000
           envFrom:
