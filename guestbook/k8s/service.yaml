@@ -7,6 +7,6 @@ spec:
   selector:
     app: guestbook
   ports:
-    - port: 80
+    - port: 8080
       targetPort: 5000
       nodePort: 30080
