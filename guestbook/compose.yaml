@@ -2,7 +2,7 @@ services:
   nginx:
     image: nginx:alpine
     ports:
-      - "127.0.0.1:8080:80"
+      - "8080:80"
     volumes:
       - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
@@ -14,7 +14,7 @@ services:
     expose:
       - "5000"
     environment:
-      APP_TITLE: "조서빈의 DevOps 방명록"
+      APP_TITLE: "방명록"
       REDIS_HOST: "redis"
       REDIS_PORT: "6379"
       REDIS_PASSWORD: "${REDIS_PASSWORD:?비밀번호 설정 필요}"

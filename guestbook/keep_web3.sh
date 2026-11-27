@@ -1,12 +1,18 @@
-#!/usr/bin/env bash
-set -uo pipefail
+#!/bin/bash
+# web 컨테이너를 항상 3개로 유지하는 감시 스크립트
+
 cd "$(dirname "$0")" || exit 1
-INTERVAL=${INTERVAL:-5}
-[[ "$INTERVAL" =~ ^[1-9][0-9]*$ ]] || { echo "INTERVAL must be positive integer"; exit 1; }
-trap 'echo "watcher stopped"; exit 0' INT TERM
+
+TARGET=3
+INTERVAL=10
+
 while true; do
-  if ! ./reconcile.sh; then
-    echo "$(date -Iseconds) reconcile failed; retry next interval" >&2
+  RUNNING=$(docker compose ps web | grep "Up" | wc -l)
+
+  if [ "$RUNNING" -lt "$TARGET" ]; then
+    echo "[$(date +%H:%M:%S)] web ${RUNNING}개 → ${TARGET}개로 복구"
+    docker compose up -d --scale web="$TARGET"
   fi
-  sleep "$INTERVAL" & wait $! || true
+
+  sleep "$INTERVAL"
 done

@@ -4,3 +4,17 @@ __pycache__/
 *.pid
 week04/backups/
 week04/restore-check/
+week04/backups
+week04/restore-check/
+guestbook/k8s/secret.yaml
+
+__pycache__/
+*.pyc
+
+*:Zone.Identifier
+.env
+
+# Local preparation files (not course source)
+.work/
+output/
+.venv/
