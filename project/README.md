@@ -87,3 +87,12 @@ project/images 폴더에 다음 증거 화면을 정리한다.
 - 오류 복구 후 정상 상태
 - GitHub Actions 빌드 성공
 - 프로젝트 완성 문구가 적용된 최종 방명록
+
+## 9. Service 포트 변경 결과
+
+- Service 포트를 80에서 8080으로 변경했다.
+- 컨테이너의 targetPort는 5000, nodePort는 30080으로 유지했다.
+- 변경 사항을 GitHub에 push하고 Argo CD를 통해 반영했다.
+- kubectl get service guestbook에서 8080:30080/TCP를 확인했다.
+- kubectl port-forward service/guestbook 8081:8080으로 연결하여
+  http://localhost:8081에서 정상 접속을 확인했다.
